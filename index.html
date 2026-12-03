@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partida 19 — Ministerio de Transportes y Telecomunicaciones | Análisis Presupuestario y Macroeconómico 2026</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --text: #14213d;
+      --muted: #4a5568;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --warn: #991b1b;
+      --warn-bg: #fee2e2;
+      --focus: #2563eb;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 1000;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 10px; top: 10px; }
+
+    header.site-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 1.75rem 1.25rem;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #e2e8f0;
+      max-width: 78ch;
+      font-size: 1rem;
+    }
+
+    nav.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.6rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-inner a {
+      text-decoration: none;
+      color: var(--primary-dark);
+      background: var(--surface-alt);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .nav-inner a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      padding: 1.5rem 0 3rem;
+    }
+
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 0.45rem;
+    }
+
+    h3 {
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0.2rem 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: end;
+      background: var(--surface-alt);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    input[type="text"], input[type="number"], select {
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    button.btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--primary-dark);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    button.btn:hover { background: var(--primary-dark); }
+
+    button.btn-secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-dark);
+    }
+
+    button.btn-secondary:hover { background: var(--surface-alt); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.selected-row td { background: #dbeafe !important; font-weight: 600; }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .alert {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin: 0.85rem 0;
+      border-left: 4px solid var(--primary);
+      background: var(--surface-alt);
+    }
+    .alert-warn {
+      border-left-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .alert-err {
+      border-left-color: var(--warn);
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .chart-box {
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .chart-title {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    svg.bar-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .finding-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #f8fafc;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      background: #f8fafc;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .meta-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      section.card-section { padding: 1rem; }
+      th, td { padding: 0.45rem 0.5rem; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="badge">Macroeconomía I · Desafío Presupuesto Ministerial 2026</span>
+      <h1>Partida 19: Ministerio de Transportes y Telecomunicaciones</h1>
+      <p class="subtitle">
+        Análisis interactivo de pagos (<em>Presupuesto Abierto</em>), comparación con la Ley de Presupuestos N° 21.796 (año 2026) y mecanismos macroeconómicos.
+      </p>
+    </div>
+  </header>
+
+  <nav class="top-nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#inicio">1. Inicio y síntesis</a>
+      <a href="#explorador-ministerio">2. Explorador del ministerio</a>
+      <a href="#explorador-institucion-a">3. Explorador Institución A</a>
+      <a href="#pagos-y-ley">4. Pagos y ley</a>
+      <a href="#escenario-macro">5. Escenario y análisis macro</a>
+      <a href="#hallazgos">6. Hallazgos y conclusiones</a>
+      <a href="#datos-metodo">7. Datos y método</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- 1. INICIO Y SÍNTESIS -->
+    <section id="inicio" class="card-section" aria-labelledby="h-inicio">
+      <h2 id="h-inicio">1. Inicio y síntesis</h2>
+      <p>
+        <strong>Ministerio y Partida:</strong> Partida 19 — Ministerio de Transportes y Telecomunicaciones (código de partida <code>19</code>).<br />
+        <strong>Integrantes del grupo:</strong> Diego Rivera, Luka Farfan, Francisco Cerda, Hugo Brito.<br />
+        <strong>Período y corte:</strong> Presupuesto Fiscal 2026 (Ley N° 21.796). Fecha de actualización de los datos: <strong>31/10/2026</strong>; fecha de descarga del CSV <code>pagos.csv</code>: <strong>02/11/2026</strong> (no se incluye columna de corte temporal adicional dentro del archivo CSV, lo que se declara conforme a la pauta; análisis efectuado el 2 de diciembre de 2026).<br />
+        <strong>Alcance legal:</strong> Gasto inicial autorizado de <strong>$1.872.061.911 miles</strong> ($1.872.061.911.000 pesos) en 3 capítulos: Secretaría y Administración General de Transportes (Cap. 01), Subsecretaría de Telecomunicaciones (Cap. 02) y Junta de Aeronáutica Civil (Cap. 03) (<em>Ley N° 21.796, PDF pp. 986 y 988; páginas de ley 974 y 976</em>).
+      </p>
+
+      <div class="kpi-grid" id="kpi-resumen"></div>
+
+      <div class="alert">
+        <strong>Conclusión principal:</strong> Los pagos del CSV para la Partida 19 suman <strong>$1.489.209.760.796</strong> en <strong>46.594 transacciones</strong> (3 capítulos y 11 áreas), con una <strong>tasa de pagos de 79,55%</strong> frente al gasto inicial legal (+4,55 pp sobre el referente de 75,00%). El gasto está fuertemente concentrado en el <strong>Capítulo 01</strong> (98,17%) y dentro de él en el área <strong>008 Subsidio Nacional al Transporte Público</strong> (94,08% de la Institución A).
+      </div>
+    </section>
+
+    <!-- 2. EXPLORADOR DEL MINISTERIO (NIVEL 1) -->
+    <section id="explorador-ministerio" class="card-section" aria-labelledby="h-lvl1">
+      <h2 id="h-lvl1">2. Explorador del ministerio (Nivel 1 — Capítulos)</h2>
+      <p class="meta-note">
+        Universo y denominador: Todos los capítulos de la Partida 19 en la base depurada (denominador de participación: $1.489.209.760.796; total transacciones: 46.594). Selecciona un capítulo para destacarlo en los gráficos.
+      </p>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="filtro-cap">Buscar capítulo (código o nombre)</label>
+          <input type="text" id="filtro-cap" placeholder="Ej. 01, Transporte, Telecomunicaciones..." />
+        </div>
+        <div class="control-group">
+          <label for="orden-cap">Ordenar por</label>
+          <select id="orden-cap">
+            <option value="pagos_desc">Pagos (mayor a menor)</option>
+            <option value="pagos_asc">Pagos (menor a mayor)</option>
+            <option value="tx_desc">Transacciones (mayor a menor)</option>
+            <option value="pct_desc">Participación % (mayor a menor)</option>
+            <option value="cap_asc">Código capítulo (01–03)</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" id="btn-reset-lvl1">Restablecer Nivel 1</button>
+        </div>
+      </div>
+
+      <div id="msg-lvl1"></div>
+
+      <div class="table-wrap">
+        <table id="tabla-lvl1">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Capítulo</th>
+              <th class="num">Áreas</th>
+              <th class="num">Pagos ($)</th>
+              <th class="num">Transacciones</th>
+              <th class="num">Participación (%)</th>
+              <th class="num">Acumulado (%)</th>
+              <th>Seleccionar</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-lvl1"></tbody>
+        </table>
+      </div>
+
+      <div class="alert" id="concentracion-80"></div>
+
+      <div class="grid-2">
+        <div class="chart-box">
+          <div class="chart-title">Pagos por Capítulo (CLP)</div>
+          <div id="chart-lvl1"></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">Participación (%) y Acumulado en Pagos Ministeriales</div>
+          <div id="chart-lvl1-pct"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EXPLORADOR DE LA INSTITUCIÓN A (NIVEL 2) -->
+    <section id="explorador-institucion-a" class="card-section" aria-labelledby="h-lvl2">
+      <h2 id="h-lvl2">3. Explorador de la Institución A (Nivel 2 — Áreas)</h2>
+      <p id="desc-inst-a"></p>
+
+      <div class="kpi-grid" id="kpi-inst-a"></div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="filtro-area">Filtrar área de Institución A</label>
+          <input type="text" id="filtro-area" placeholder="Ej. 008, Subsidio, Fiscalización, Sectra..." />
+        </div>
+        <div class="control-group">
+          <label for="orden-area">Ordenar áreas por</label>
+          <select id="orden-area">
+            <option value="pagos_desc">Pagos en A (mayor a menor)</option>
+            <option value="pagos_asc">Pagos en A (menor a mayor)</option>
+            <option value="tx_desc">Transacciones (mayor a menor)</option>
+            <option value="prom_desc">Pago promedio por transacción (mayor a menor)</option>
+            <option value="area_asc">Código de área</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" id="btn-reset-lvl2">Restablecer Nivel 2</button>
+        </div>
+      </div>
+
+      <div id="msg-lvl2"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Partida-Cap-Área</th>
+              <th>Área</th>
+              <th class="num">Pagos ($)</th>
+              <th class="num">Transacciones</th>
+              <th class="num">Participación en A (%)</th>
+              <th class="num">Pago promedio / tx ($)</th>
+              <th>Destacar</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-lvl2"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Pagos por Área en Institución A (CLP)</div>
+        <div id="chart-lvl2"></div>
+      </div>
+
+      <div class="alert">
+        <strong>Pago promedio por transacción (universo Institución A: 42.745 transacciones y $1.461.944.045.077):</strong> El promedio general de la Institución A es <strong>$34.201.522</strong> por transacción, pero oscila entre <strong>$57.816.564</strong> en <em>008 Subsidio Nacional al Transporte Público</em> y <strong>$1.474.341</strong> en <em>005 Fiscalización y Control</em>. Este indicador resume el monto promedio por operación registrada y no representa un pago por beneficiario final ni un índice directo de eficiencia.
+      </div>
+    </section>
+
+    <!-- 4. PAGOS Y LEY -->
+    <section id="pagos-y-ley" class="card-section" aria-labelledby="h-ley">
+      <h2 id="h-ley">4. Comparación: Pagos (CSV) vs. Ley de Presupuestos 2026</h2>
+      <p class="meta-note">
+        Fórmula: <code>Tasa de pagos = Pagos en pesos / (Ley en miles de pesos × 1.000)</code>. El referente de <strong>75,00%</strong> es analítico (no fijado por ley). Se emplea el total de <strong>GASTOS</strong> de cada capítulo (incluidos todos sus programas).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capítulo</th>
+              <th class="num">Pagos CSV ($)</th>
+              <th class="num">Autorización Ley (miles $)</th>
+              <th class="num">Autorización Ley ($)</th>
+              <th class="num">Tasa de pagos (%)</th>
+              <th class="num">Dif. vs 75,00% (pp)</th>
+              <th>Páginas PDF (Ley)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-ley"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Tasa de Pagos (%) por Capítulo</div>
+        <div id="chart-tasa"></div>
+      </div>
+
+      <div class="alert alert-warn">
+        <strong>Límites de interpretación:</strong> Los pagos del CSV no son gasto devengado; la ley refleja el presupuesto inicial aprobado; una tasa sobre o bajo 75,00% no prueba por sí sola eficiencia, atraso ni orientación cíclica; y la ausencia de un capítulo en la descarga no equivale a cero pagos.
+      </div>
+    </section>
+
+    <!-- 5. ESCENARIO Y ANÁLISIS MACROECONÓMICO -->
+    <section id="escenario-macro" class="card-section" aria-labelledby="h-macro">
+      <h2 id="h-macro">5. Escenario interactivo y análisis macroeconómico (Macroeconomía I)</h2>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="esc-cap">Capítulo / ámbito para simular meta</label>
+          <select id="esc-cap">
+            <option value="01">01 — Secretaría y Administración General de Transportes</option>
+            <option value="02">02 — Subsecretaría de Telecomunicaciones</option>
+            <option value="03">03 — Junta de Aeronáutica Civil</option>
+            <option value="ALL">Total Partida 19 (Consolidado)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="esc-meta">Meta porcentual sobre presupuesto legal (%)</label>
+          <input type="number" id="esc-meta" value="75.00" step="0.50" min="0" max="200" />
+        </div>
+        <div>
+          <button type="button" class="btn" id="btn-calc-esc">Recalcular escenario</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-esc">Volver a 75,00%</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-escenario"></div>
+      <div id="detalle-escenario" class="alert"></div>
+
+      <h3>5.1 Demanda agregada ($DA = C + I + G + XN$)</h3>
+      <p>
+        En la contabilidad macroeconómica del gasto agregado, el consumo público y la inversión pública (<em>Subtítulo 31 Iniciativas de Inversión</em> y <em>Subtítulo 29 Adquisición de Activos No Financieros</em>) inciden directamente en la demanda agregada, mientras que las <strong>transferencias corrientes y de capital</strong> (<em>Subtítulos 24 y 33</em>) operan principalmente modificando el ingreso disponible o la capacidad financiera de hogares, empresas o entidades receptoras, sin constituir por sí mismas una compra directa de bienes y servicios finales del Estado al momento de transferirse.
+      </p>
+      <ul>
+        <li><strong>Subsidio Nacional al Transporte Público y Red Movilidad (Cap. 01, Prog. 06, Subtítulo 24; PDF pp. 997–999):</strong> Transferencias corrientes destinadas a subsidiar el transporte público mayor, transporte regional y rebaja tarifaria de adulto mayor. Actúa sobre $DA$ principalmente vía ingreso disponible de los hogares (consumo $C$) y sostenibilidad operativa del servicio de transporte, sujeto a límites de autorización, glosas de control y reportes legales.</li>
+        <li><strong>Iniciativas de Inversión / UOCT / SECTRA y Fondo de Desarrollo de las Telecomunicaciones (Cap. 01 Subtítulos 31 y 33; Cap. 02 Subtítulos 24 y 33; PDF pp. 988, 993–994, 997, 1006):</strong> Comprende proyectos, estudios básicos, control de tránsito y conectividad/subsidio de banda ancha. Incide sobre inversión pública y provisión de infraestructura/conectividad, condicionado a autorizaciones presupuestarias, convenios y límites de ejecución.</li>
+      </ul>
+
+      <h3>5.2 Multiplicador del gasto y mecanismo del escenario</h3>
+      <p>
+        Una variación simulada en los pagos ($\Delta P$) no equivale automáticamente a un cambio idéntico en $G$ ni en el PIB: depende de la composición entre compra directa de bienes y servicios ($\Delta G$) y transferencias ($\Delta TR$), la propensión marginal a consumir ($c$), la tasa impositiva neta ($t$), la propensión marginal a importar ($m$) y el grado de holgura productiva. En términos simbólicos, si $k = rac{1}{1 - c(1 - t) + m}$ es el multiplicador del gasto autónomo directo y $k_{TR} = rac{c(1 - t)}{1 - c(1 - t) + m}$ es el de transferencias, la magnitud final sobre el producto queda condicionada por esos parámetros y supuestos explícitos (sin inventar valores numéricos ausentes en las fuentes).
+      </p>
+
+      <h3>5.3 Financiamiento del ministerio</h3>
+      <p>
+        En el cuadro de ingresos de la Partida 19 (<em>Ley N° 21.796, PDF pp. 986 y 988; páginas de ley 974 y 976</em>), los ingresos totales ascienden a <strong>$1.872.061.911 miles</strong>, financiados en un <strong>98,80% por el Subtítulo 09 Aporte Fiscal ($1.849.652.480 miles)</strong>, junto con <em>Transferencias Corrientes</em> ($16.997.531 miles; 0,91%), <em>Otros Ingresos Corrientes</em> ($3.276.170 miles; 0,17%) e <em>Ingresos de Operación</em> ($2.135.510 miles; 0,11%). Financiar el escenario con un peso abrumador del Aporte Fiscal vincula el gasto del ministerio a la posición fiscal global y al financiamiento agregado del Fisco (ingresos tributarios o endeudamiento neto), distinguiendo siempre entre autorización/presupuesto inicial, percepción efectiva de ingresos y pago/devengo efectivo.
+      </p>
+
+      <h3>5.4 Tesis</h3>
+      <p>
+        <strong>Tesis:</strong> El perfil de pagos y presupuesto de la Partida 19 en 2026 opera predominantemente como un canal de <em>transferencias y subsidios a la movilidad</em> concentrado en el Capítulo 01 (98,17% de los pagos) y el área 008 (94,08% de la Institución A). <strong>Hechos:</strong> el CSV registra $1.489.209.760.796 en pagos frente a $1.872.061.911.000 de gasto inicial legal (79,55%). <strong>Hipótesis:</strong> variaciones en estos pagos tienden a transmitir impulsos vía ingreso disponible y condiciones de transporte antes que vía compra directa masiva de bienes finales. <strong>Límites:</strong> ausencia de corte temporal adicional dentro del CSV (actualización 31/10/2026, descarga 02/11/2026), diferencia entre pago y devengo, presupuesto inicial vs. ejecución cerrada y falta de parámetros empíricos del multiplicador en las fuentes.
+      </p>
+    </section>
+
+    <!-- 6. HALLAZGOS Y CONCLUSIONES -->
+    <section id="hallazgos" class="card-section" aria-labelledby="h-hallazgos">
+      <h2 id="h-hallazgos">6. Hallazgos y conclusiones</h2>
+      <div class="grid-2">
+        <div class="finding-card">
+          <h3>Hallazgo 1: Alta concentración en el Capítulo 01 y en el área 008</h3>
+          <p>
+            <strong>Evidencia:</strong> El Capítulo 01 concentra el <strong>98,17%</strong> de los pagos ministeriales ($1.461.944.045.077), bastando 1 capítulo para superar el 80,00%, y el área <em>008 Subsidio Nacional al Transporte Público</em> concentra el <strong>94,08%</strong> de la Institución A ($1.375.340.314.635).
+          </p>
+          <p>
+            <strong>Interpretación y límite:</strong> Los subsidios al transporte dominan la estructura financiera; sin embargo, la concentración de pagos no equivale por sí sola a eficiencia asignativa ni a calidad del servicio.
+          </p>
+        </div>
+
+        <div class="finding-card">
+          <h3>Hallazgo 2: Diferencias en la tasa de pagos frente al 75,00%</h3>
+          <p>
+            <strong>Evidencia:</strong> Respecto del gasto inicial legal convertido a pesos, el Capítulo 01 muestra una tasa de <strong>80,06%</strong> (+5,06 pp), el Capítulo 03 marca <strong>77,19%</strong> (+2,19 pp) y el Capítulo 02 (SUBTEL) alcanza <strong>58,83%</strong> (-16,17 pp).
+          </p>
+          <p>
+            <strong>Interpretación y límite:</strong> Existen ritmos heterogéneos entre capítulos, pero una tasa distinta de 75,00% no demuestra por sí sola atraso, ineficiencia ni carácter cíclico, dado que los pagos no son devengo ni cierre anual.
+          </p>
+        </div>
+
+        <div class="finding-card">
+          <h3>Hallazgo 3: Dispersión del pago promedio por transacción</h3>
+          <p>
+            <strong>Evidencia:</strong> Dentro de la Institución A, el pago promedio por transacción va desde <strong>$1.474.341</strong> en <em>005 Fiscalización y Control</em> hasta <strong>$57.816.564</strong> en <em>008 Subsidio Nacional al Transporte Público</em> (promedio general del ministerio: <strong>$31.961.406</strong>).
+          </p>
+          <p>
+            <strong>Interpretación y límite:</strong> El promedio depende del tamaño y naturaleza de cada operación agregada; no mide montos transferidos por beneficiario final ni productividad administrativa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DATOS Y MÉTODO -->
+    <section id="datos-metodo" class="card-section" aria-labelledby="h-datos">
+      <h2 id="h-datos">7. Datos y método</h2>
+      <p>
+        <strong>Fuentes:</strong> (1) <code>pagos.csv</code> (8 columnas: <code>partida, capitulo, area, nombre_partida, nombre_capitulo, nombre_area, count, sum</code>); (2) Ley N° 21.796 de Presupuestos 2026 (<code>ley qlia.pdf</code>, Partida 19, PDF pp. 985–1009 / páginas de ley 973–997).<br />
+        <strong>Unidades y período:</strong> En el CSV, <code>sum</code> está en <strong>pesos ($)</strong> y <code>count</code> en <strong>transacciones</strong> (fecha de actualización: 31/10/2026; fecha de descarga: 02/11/2026; sin columna de corte adicional en el CSV). En la ley, los montos están en <strong>miles de pesos ($)</strong> y corresponden al presupuesto inicial 2026.
+      </p>
+
+      <div style="margin: 0.75rem 0;">
+        <button type="button" class="btn" id="btn-download-csv">Descargar CSV final depurado (Partida 19)</button>
+      </div>
+
+      <h3>Validaciones (V1–V5)</h3>
+      <ul>
+        <li><strong>V1 (Suma de áreas vs. Institución A):</strong> Las 9 áreas del Capítulo 01 suman $1.461.944.045.077 y 42.745 transacciones, igual al total agrupado del Capítulo 01.</li>
+        <li><strong>V2 (Capítulos vs. original filtrado y limpieza):</strong> De 1.467 filas totales en <code>pagos.csv</code>, 11 pertenecen a la Partida 19. Se normalizaron mayúsculas y tildes (p. ej., <em>SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE</em> vs. <em>SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE</em>) y se agrupó por <code>partida-capitulo-area</code>, conservando 11 filas y los mismos totales ($1.489.209.760.796 y 46.594 transacciones).</li>
+        <li><strong>V3 (Duplicados y vacíos):</strong> 0 valores nulos/vacíos y 0 claves duplicadas en <code>partida-capitulo-area</code>.</li>
+        <li><strong>V4 (Unidades):</strong> Conversión explícita de miles de pesos a pesos multiplicando por <code>1.000</code>.</li>
+        <li><strong>V5 (Participaciones y redondeo):</strong> Participaciones redondeadas a dos decimales suman 98,17% + 1,76% + 0,07% = 100,00%.</li>
+      </ul>
+
+      <h3>Uso de IA, comprobaciones y contraste</h3>
+      <p>
+        <strong>Registro y decisiones:</strong> Se utilizó IA para examinar los archivos <code>pagos.csv</code> y <code>ley qlia.pdf</code>, verificar los cálculos y construir este archivo <code>index.html</code>. Se conservaron los cómputos contrastados directamente con ambos archivos y no se incorporaron cifras inventadas.
+      </p>
+      <ul>
+        <li><strong>Comprobación 1 (Suma):</strong> Fuente: <code>pagos.csv</code> (Partida 19, 11 filas). Operación: suma de <code>sum</code> y <code>count</code>. Resultado: $1.489.209.760.796 y 46.594 transacciones. Contraste: coincide con la suma de los 3 capítulos.</li>
+        <li><strong>Comprobación 2 (Conversión a pesos):</strong> Fuente: <code>ley qlia.pdf</code> (PDF p. 988 / ley p. 976), Cap. 01 GASTOS = 1.826.162.511 miles de $. Operación: 1.826.162.511 × 1.000. Resultado: $1.826.162.511.000. Contraste: consistente con el total de la partida ($1.872.061.911 miles).</li>
+        <li><strong>Comprobación 3 (Tasa de pagos):</strong> Fuente: CSV y Ley Cap. 01. Operación: 1.461.944.045.077 / 1.826.162.511.000. Resultado: 80,06% (+5,06 pp frente a 75,00%). Contraste: verificado a dos decimales.</li>
+        <li><strong>Contraste de cálculo e interpretación:</strong> El pago promedio de $57.816.564 en el área 008 (1.375.340.314.635 / 23.788) se contrastó con la base y se interpretó acotado al agregado transaccional, sin asumir pagos por beneficiario.</li>
+      </ul>
+
+      <details>
+        <summary>Ver código de cálculo y bases CSV (depurada y original filtrada)</summary>
+        <pre class="code-block"><code>// Cálculo de tasa y diferencia frente a 75,00%
+const leyPesos = leyMiles * 1000;
+const tasaPct = (pagosPesos / leyPesos) * 100;
+const difPpVs75 = tasaPct - 75.0;</code></pre>
+        <p class="meta-note"><strong>CSV final depurado (8 columnas):</strong></p>
+        <pre class="code-block" id="pre-clean-csv"></pre>
+        <p class="meta-note"><strong>Original filtrado Partida 19:</strong></p>
+        <pre class="code-block" id="pre-raw-csv"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const CLEAN_CSV = "partida,capitulo,area,nombre_partida,nombre_capitulo,nombre_area,count,sum\n19,01,001,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,5053,18258815813\n19,01,003,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,TRANSANTIAGO,1410,28712843183\n19,01,004,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,UNIDAD OPERATIVA CONTROL DE TRANSITO,1224,8761077805\n19,01,005,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,FISCALIZACION Y CONTROL,7537,11112105775\n19,01,008,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,SUBSIDIO NACIONAL AL TRANSPORTE PUBLICO,23788,1375340314635\n19,01,009,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,PROGRAMA DE DESARROLLO LOGISTICO,366,1598019441\n19,01,010,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,PROGRAMA DE VIALIDAD Y TRANSPORTE URBANO: SECTRA,994,6319697308\n19,01,011,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,SEGURIDAD Y CENTRO DE CONTROL VEHICULAR,707,2881167301\n19,01,012,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE,DIVISION DE TRANSPORTE PUBLICO REGIONAL,1666,8960003816\n19,02,001,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,SUBSECRETARIA DE TELECOMUNICACIONES,SUBSECRETARIA DE TELECOMUNICACIONES,3300,26155351150\n19,03,001,MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES,JUNTA DE AERONAUTICA CIVIL,JUNTA DE AERONAUTICA CIVIL,549,1110364569\n";
+    const RAW_P19_ROWS = [{"partida": "19", "capitulo": "01", "area": "001", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "count": "5053", "sum": "18258815813"}, {"partida": "19", "capitulo": "01", "area": "003", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "TRANSANTIAGO", "count": "1410", "sum": "28712843183"}, {"partida": "19", "capitulo": "01", "area": "004", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "UNIDAD OPERATIVA CONTROL DE TRÁNSITO", "count": "1224", "sum": "8761077805"}, {"partida": "19", "capitulo": "01", "area": "005", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "FISCALIZACIÓN Y CONTROL", "count": "7537", "sum": "11112105775"}, {"partida": "19", "capitulo": "01", "area": "008", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "SUBSIDIO NACIONAL AL TRANSPORTE PÚBLICO", "count": "23788", "sum": "1375340314635"}, {"partida": "19", "capitulo": "01", "area": "009", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "PROGRAMA DE DESARROLLO LOGÍSTICO", "count": "366", "sum": "1598019441"}, {"partida": "19", "capitulo": "01", "area": "010", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARÍA Y ADMINISTRACIÓN GENERAL DE TRANSPORTE", "nombre_area": "PROGRAMA DE VIALIDAD Y TRANSPORTE URBANO: SECTRA", "count": "994", "sum": "6319697308"}, {"partida": "19", "capitulo": "01", "area": "011", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "SEGURIDAD Y CENTRO DE CONTROL VEHICULAR", "count": "707", "sum": "2881167301"}, {"partida": "19", "capitulo": "01", "area": "012", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "DIVISIÓN DE TRANSPORTE PÚBLICO REGIONAL", "count": "1666", "sum": "8960003816"}, {"partida": "19", "capitulo": "02", "area": "001", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SUBSECRETARIA DE TELECOMUNICACIONES", "nombre_area": "SUBSECRETARIA DE TELECOMUNICACIONES", "count": "3300", "sum": "26155351150"}, {"partida": "19", "capitulo": "03", "area": "001", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "JUNTA DE AERONÁUTICA CIVIL", "nombre_area": "JUNTA DE AERONÁUTICA CIVIL", "count": "549", "sum": "1110364569"}];
+    const CLEAN_P19_ROWS = [{"partida": "19", "capitulo": "01", "area": "001", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "count": 5053, "sum": 18258815813}, {"partida": "19", "capitulo": "01", "area": "003", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "TRANSANTIAGO", "count": 1410, "sum": 28712843183}, {"partida": "19", "capitulo": "01", "area": "004", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "UNIDAD OPERATIVA CONTROL DE TRANSITO", "count": 1224, "sum": 8761077805}, {"partida": "19", "capitulo": "01", "area": "005", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "FISCALIZACION Y CONTROL", "count": 7537, "sum": 11112105775}, {"partida": "19", "capitulo": "01", "area": "008", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "SUBSIDIO NACIONAL AL TRANSPORTE PUBLICO", "count": 23788, "sum": 1375340314635}, {"partida": "19", "capitulo": "01", "area": "009", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "PROGRAMA DE DESARROLLO LOGISTICO", "count": 366, "sum": 1598019441}, {"partida": "19", "capitulo": "01", "area": "010", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "PROGRAMA DE VIALIDAD Y TRANSPORTE URBANO: SECTRA", "count": 994, "sum": 6319697308}, {"partida": "19", "capitulo": "01", "area": "011", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "SEGURIDAD Y CENTRO DE CONTROL VEHICULAR", "count": 707, "sum": 2881167301}, {"partida": "19", "capitulo": "01", "area": "012", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE", "nombre_area": "DIVISION DE TRANSPORTE PUBLICO REGIONAL", "count": 1666, "sum": 8960003816}, {"partida": "19", "capitulo": "02", "area": "001", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "SUBSECRETARIA DE TELECOMUNICACIONES", "nombre_area": "SUBSECRETARIA DE TELECOMUNICACIONES", "count": 3300, "sum": 26155351150}, {"partida": "19", "capitulo": "03", "area": "001", "nombre_partida": "MINISTERIO DE TRANSPORTE Y TELECOMUNICACIONES", "nombre_capitulo": "JUNTA DE AERONAUTICA CIVIL", "nombre_area": "JUNTA DE AERONAUTICA CIVIL", "count": 549, "sum": 1110364569}];
+
+    const LEY_DATA = {
+      "01": {
+        nombre: "SECRETARIA Y ADMINISTRACION GENERAL DE TRANSPORTE",
+        leyMiles: 1826162511,
+        pdfPages: "PDF pp. 986, 988, 989–1005 (Ley pp. 974, 976, 977–993)"
+      },
+      "02": {
+        nombre: "SUBSECRETARIA DE TELECOMUNICACIONES",
+        leyMiles: 44460973,
+        pdfPages: "PDF pp. 986, 988, 1006–1007 (Ley pp. 974, 976, 994–995)"
+      },
+      "03": {
+        nombre: "JUNTA DE AERONAUTICA CIVIL",
+        leyMiles: 1438427,
+        pdfPages: "PDF pp. 986, 988, 1008–1009 (Ley pp. 974, 976, 996–997)"
+      }
+    };
+
+    const TOTAL_LEY_MILES = 1872061911;
+
+    const fmtCLP = (n) => new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }).format(Math.round(n));
+    const fmtNum = (n) => new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 }).format(Math.round(n));
+    const fmtPct = (n) => `${Number(n).toFixed(2).replace(".", ",")}%`;
+    const fmtPp = (n) => `${n >= 0 ? "+" : ""}${Number(n).toFixed(2).replace(".", ",")} pp`;
+
+    function buildLevels(rows) {
+      const capMap = new Map();
+      for (const r of rows) {
+        const c = String(r.capitulo).trim();
+        if (!capMap.has(c)) {
+          capMap.set(c, {
+            capitulo: c,
+            nombre_capitulo: r.nombre_capitulo,
+            pagos: 0,
+            transacciones: 0,
+            areas: []
+          });
+        }
+        const entry = capMap.get(c);
+        const s = Number(r.sum);
+        const cnt = Number(r.count);
+        entry.pagos += s;
+        entry.transacciones += cnt;
+        entry.areas.push({
+          key: `${r.partida}-${r.capitulo}-${r.area}`,
+          area: String(r.area).trim(),
+          nombre_area: r.nombre_area,
+          pagos: s,
+          transacciones: cnt
+        });
+      }
+
+      const totalPagos = Array.from(capMap.values()).reduce((acc, x) => acc + x.pagos, 0);
+      const totalTx = Array.from(capMap.values()).reduce((acc, x) => acc + x.transacciones, 0);
+
+      const lvl1 = Array.from(capMap.values())
+        .sort((a, b) => b.pagos - a.pagos)
+        .map((x) => ({
+          ...x,
+          n_areas: x.areas.length,
+          pct: totalPagos > 0 ? (x.pagos / totalPagos) * 100 : 0
+        }));
+
+      let acum = 0;
+      lvl1.forEach((x) => {
+        acum += x.pct;
+        x.acum = acum;
+      });
+
+      const candidatosA = lvl1.filter((x) => x.n_areas >= 5);
+      const instA = candidatosA.length > 0 ? candidatosA[0] : null;
+      const lvl2 = instA
+        ? instA.areas
+            .slice()
+            .sort((a, b) => b.pagos - a.pagos)
+            .map((a) => ({
+              ...a,
+              pct_en_a: instA.pagos > 0 ? (a.pagos / instA.pagos) * 100 : 0,
+              pago_prom: a.transacciones > 0 ? a.pagos / a.transacciones : 0
+            }))
+        : [];
+
+      const totalAreas = lvl1.reduce((acc, x) => acc + x.n_areas, 0);
+
+      return { lvl1, lvl2, instA, totalPagos, totalTx, totalAreas };
+    }
+
+    const DATA = buildLevels(CLEAN_P19_ROWS);
+
+    let state = {
+      filtroCap: "",
+      ordenCap: "pagos_desc",
+      selectedCap: null,
+      filtroArea: "",
+      ordenArea: "pagos_desc",
+      selectedArea: null,
+      escCap: "01",
+      escMeta: 75.0
+    };
+
+    function renderKPIs() {
+      const kpiEl = document.getElementById("kpi-resumen");
+      const tasaGlobal = (DATA.totalPagos / (TOTAL_LEY_MILES * 1000)) * 100;
+      kpiEl.innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Total Pagos (CSV)</div>
+          <div class="kpi-value">${fmtCLP(DATA.totalPagos)}</div>
+          <div class="kpi-sub">Tasa global vs. Ley: ${fmtPct(tasaGlobal)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Transacciones</div>
+          <div class="kpi-value">${fmtNum(DATA.totalTx)}</div>
+          <div class="kpi-sub">Promedio gral.: ${fmtCLP(DATA.totalPagos / DATA.totalTx)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Capítulos en CSV</div>
+          <div class="kpi-value">${DATA.lvl1.length} de 3</div>
+          <div class="kpi-sub">Total áreas: ${DATA.totalAreas}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Presupuesto Inicial Ley</div>
+          <div class="kpi-value">${fmtCLP(TOTAL_LEY_MILES * 1000)}</div>
+          <div class="kpi-sub">${fmtNum(TOTAL_LEY_MILES)} miles de $ (PDF p. 986)</div>
+        </div>
+      `;
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/[<>&'"]/g, (c) => ({
+        "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
+      }[c]));
+    }
+
+    function renderBarChart(containerId, items, highlightKey = null, suffix = "") {
+      const el = document.getElementById(containerId);
+      if (!items.length) {
+        el.innerHTML = `<p class="meta-note">Sin datos para graficar.</p>`;
+        return;
+      }
+      const maxVal = Math.max(...items.map((d) => d.value), 1);
+      const rowH = 38;
+      const height = items.length * rowH + 20;
+      const width = 620;
+      const labelW = 210;
+      const barMaxW = 250;
+
+      const bars = items.map((d, idx) => {
+        const y = idx * rowH + 10;
+        const w = Math.max((d.value / maxVal) * barMaxW, 2);
+        const isSel = highlightKey && d.key === highlightKey;
+        const fill = isSel ? "#b45309" : "#0f4c81";
+        const shortLabel = d.label.length > 28 ? d.label.slice(0, 27) + "…" : d.label;
+        return `
+          <g>
+            <text x="0" y="${y + 20}" font-size="12" fill="#14213d" font-weight="${isSel ? "700" : "400"}">${escapeXml(shortLabel)}</text>
+            <rect x="${labelW}" y="${y + 6}" width="${w.toFixed(1)}" height="22" rx="4" fill="${fill}" />
+            <text x="${(labelW + w + 8).toFixed(1)}" y="${y + 21}" font-size="12" fill="#14213d" font-weight="600">${escapeXml(d.textVal + suffix)}</text>
+          </g>
+        `;
+      }).join("");
+
+      el.innerHTML = `<svg class="bar-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(containerId)}">${bars}</svg>`;
+    }
+
+    function renderLevel1() {
+      const q = state.filtroCap.trim().toLowerCase();
+      let list = DATA.lvl1.filter((x) =>
+        !q || x.capitulo.toLowerCase().includes(q) || x.nombre_capitulo.toLowerCase().includes(q)
+      );
+
+      list.sort((a, b) => {
+        switch (state.ordenCap) {
+          case "pagos_asc": return a.pagos - b.pagos;
+          case "tx_desc": return b.transacciones - a.transacciones;
+          case "pct_desc": return b.pct - a.pct;
+          case "cap_asc": return a.capitulo.localeCompare(b.capitulo);
+          default: return b.pagos - a.pagos;
+        }
+      });
+
+      const msgEl = document.getElementById("msg-lvl1");
+      const tbody = document.getElementById("tbody-lvl1");
+
+      if (!list.length) {
+        msgEl.innerHTML = `<div class="alert alert-err" role="status">No hay capítulos que coincidan con "${escapeXml(state.filtroCap)}". Usa "Restablecer Nivel 1".</div>`;
+        tbody.innerHTML = "";
+        renderBarChart("chart-lvl1", []);
+        renderBarChart("chart-lvl1-pct", []);
+        return;
+      } else {
+        msgEl.innerHTML = `<p class="meta-note">Mostrando ${list.length} de ${DATA.lvl1.length} capítulos (denominador: ${fmtCLP(DATA.totalPagos)}).</p>`;
+      }
+
+      tbody.innerHTML = list.map((x) => {
+        const sel = state.selectedCap === x.capitulo;
+        return `
+          <tr class="${sel ? "selected-row" : ""}">
+            <td><code>${x.capitulo}</code></td>
+            <td>${escapeXml(x.nombre_capitulo)}</td>
+            <td class="num">${x.n_areas}</td>
+            <td class="num">${fmtCLP(x.pagos)}</td>
+            <td class="num">${fmtNum(x.transacciones)}</td>
+            <td class="num">${fmtPct(x.pct)}</td>
+            <td class="num">${fmtPct(x.acum)}</td>
+            <td>
+              <button type="button" class="btn btn-secondary" onclick="toggleSelectCap('${x.capitulo}')">
+                ${sel ? "Quitar destaque" : "Destacar"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      renderBarChart(
+        "chart-lvl1",
+        list.map((x) => ({ key: x.capitulo, label: `${x.capitulo} · ${x.nombre_capitulo}`, value: x.pagos, textVal: fmtCLP(x.pagos) })),
+        state.selectedCap
+      );
+
+      renderBarChart(
+        "chart-lvl1-pct",
+        list.map((x) => ({ key: x.capitulo, label: `${x.capitulo} · Acum. ${fmtPct(x.acum)}`, value: x.pct, textVal: fmtPct(x.pct) })),
+        state.selectedCap
+      );
+
+      let minCaps = 0;
+      let accPct = 0;
+      for (const x of DATA.lvl1) {
+        minCaps += 1;
+        accPct += x.pct;
+        if (accPct >= 80.0) break;
+      }
+      document.getElementById("concentracion-80").innerHTML = `
+        <strong>Concentración (80,00%):</strong> Se requiere un mínimo de <strong>${minCaps} capítulo</strong> (Capítulo 01) para alcanzar el 80,00% de los pagos ministeriales, logrando un <strong>${fmtPct(accPct)}</strong> acumulado.
+      `;
+    }
+
+    window.toggleSelectCap = function(cap) {
+      state.selectedCap = state.selectedCap === cap ? null : cap;
+      renderLevel1();
+    };
+
+    function renderLevel2() {
+      const descEl = document.getElementById("desc-inst-a");
+      const kpiEl = document.getElementById("kpi-inst-a");
+      if (!DATA.instA) {
+        descEl.innerHTML = `<div class="alert alert-warn">Ningún capítulo cumple con al menos 5 áreas.</div>`;
+        return;
+      }
+
+      const A = DATA.instA;
+      const dominante = DATA.lvl2[0];
+      const segunda = DATA.lvl2[1];
+      const promA = A.pagos / A.transacciones;
+
+      descEl.innerHTML = `
+        <strong>Institución A:</strong> Capítulo <code>${A.capitulo}</code> — <strong>${escapeXml(A.nombre_capitulo)}</strong> (${A.n_areas} áreas). Área dominante: <strong>${escapeXml(dominante.nombre_area)}</strong> (${fmtPct(dominante.pct_en_a)} de la institución).
+      `;
+
+      kpiEl.innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Pagos Institución A</div>
+          <div class="kpi-value">${fmtCLP(A.pagos)}</div>
+          <div class="kpi-sub">${fmtPct((A.pagos / DATA.totalPagos) * 100)} del ministerio</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Área dominante (008)</div>
+          <div class="kpi-value">${fmtPct(dominante.pct_en_a)}</div>
+          <div class="kpi-sub">${fmtCLP(dominante.pagos)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Vs. 2ª área (003)</div>
+          <div class="kpi-value">${(dominante.pagos / segunda.pagos).toFixed(1)}x</div>
+          <div class="kpi-sub">2ª área: ${fmtCLP(segunda.pagos)} (${fmtPct(segunda.pct_en_a)})</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Pago promedio / tx (Univ. A)</div>
+          <div class="kpi-value">${fmtCLP(promA)}</div>
+          <div class="kpi-sub">${fmtNum(A.transacciones)} transacciones</div>
+        </div>
+      `;
+
+      const q = state.filtroArea.trim().toLowerCase();
+      let areas = DATA.lvl2.filter((a) =>
+        !q || a.area.toLowerCase().includes(q) || a.nombre_area.toLowerCase().includes(q)
+      );
+
+      areas.sort((a, b) => {
+        switch (state.ordenArea) {
+          case "pagos_asc": return a.pagos - b.pagos;
+          case "tx_desc": return b.transacciones - a.transacciones;
+          case "prom_desc": return b.pago_prom - a.pago_prom;
+          case "area_asc": return a.area.localeCompare(b.area);
+          default: return b.pagos - a.pagos;
+        }
+      });
+
+      const msgEl = document.getElementById("msg-lvl2");
+      const tbody = document.getElementById("tbody-lvl2");
+
+      if (!areas.length) {
+        msgEl.innerHTML = `<div class="alert alert-err" role="status">No hay áreas que coincidan con "${escapeXml(state.filtroArea)}". Usa "Restablecer Nivel 2".</div>`;
+        tbody.innerHTML = "";
+        renderBarChart("chart-lvl2", []);
+        return;
+      } else {
+        msgEl.innerHTML = `<p class="meta-note">Mostrando ${areas.length} de ${DATA.lvl2.length} áreas de Institución A (denominador: ${fmtCLP(A.pagos)}).</p>`;
+      }
+
+      tbody.innerHTML = areas.map((a) => {
+        const sel = state.selectedArea === a.area;
+        return `
+          <tr class="${sel ? "selected-row" : ""}">
+            <td><code>${a.key}</code></td>
+            <td>${escapeXml(a.nombre_area)}</td>
+            <td class="num">${fmtCLP(a.pagos)}</td>
+            <td class="num">${fmtNum(a.transacciones)}</td>
+            <td class="num">${fmtPct(a.pct_en_a)}</td>
+            <td class="num">${fmtCLP(a.pago_prom)}</td>
+            <td>
+              <button type="button" class="btn btn-secondary" onclick="toggleSelectArea('${a.area}')">
+                ${sel ? "Quitar destaque" : "Destacar"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      renderBarChart(
+        "chart-lvl2",
+        areas.map((a) => ({ key: a.area, label: `${a.area} · ${a.nombre_area}`, value: a.pagos, textVal: fmtCLP(a.pagos) })),
+        state.selectedArea
+      );
+    }
+
+    window.toggleSelectArea = function(area) {
+      state.selectedArea = state.selectedArea === area ? null : area;
+      renderLevel2();
+    };
+
+    function renderPagosYLey() {
+      const tbody = document.getElementById("tbody-ley");
+      const rowsHtml = DATA.lvl1.map((c) => {
+        const info = LEY_DATA[c.capitulo];
+        const leyPesos = info.leyMiles * 1000;
+        const tasa = (c.pagos / leyPesos) * 100;
+        const difPp = tasa - 75.0;
+        return `
+          <tr>
+            <td><code>${c.capitulo}</code> · ${escapeXml(c.nombre_capitulo)}</td>
+            <td class="num">${fmtCLP(c.pagos)}</td>
+            <td class="num">${fmtNum(info.leyMiles)}</td>
+            <td class="num">${fmtCLP(leyPesos)}</td>
+            <td class="num"><strong>${fmtPct(tasa)}</strong></td>
+            <td class="num">${fmtPp(difPp)}</td>
+            <td>${escapeXml(info.pdfPages)}</td>
+          </tr>
+        `;
+      });
+
+      const totLeyPesos = TOTAL_LEY_MILES * 1000;
+      const totTasa = (DATA.totalPagos / totLeyPesos) * 100;
+      rowsHtml.push(`
+        <tr style="font-weight:700; background:#e2e8f0;">
+          <td>TOTAL PARTIDA 19</td>
+          <td class="num">${fmtCLP(DATA.totalPagos)}</td>
+          <td class="num">${fmtNum(TOTAL_LEY_MILES)}</td>
+          <td class="num">${fmtCLP(totLeyPesos)}</td>
+          <td class="num">${fmtPct(totTasa)}</td>
+          <td class="num">${fmtPp(totTasa - 75.0)}</td>
+          <td>PDF pp. 986, 988 (Ley pp. 974, 976)</td>
+        </tr>
+      `);
+
+      tbody.innerHTML = rowsHtml.join("");
+
+      renderBarChart(
+        "chart-tasa",
+        DATA.lvl1.map((c) => {
+          const tasa = (c.pagos / (LEY_DATA[c.capitulo].leyMiles * 1000)) * 100;
+          return { key: c.capitulo, label: `${c.capitulo} · ${c.nombre_capitulo}`, value: tasa, textVal: fmtPct(tasa) };
+        })
+      );
+    }
+
+    function renderEscenario() {
+      const cap = state.escCap;
+      const metaPct = Number(state.escMeta);
+      let pagosActuales = 0;
+      let leyMiles = 0;
+      let etiqueta = "";
+      let refPag = "";
+
+      if (cap === "ALL") {
+        pagosActuales = DATA.totalPagos;
+        leyMiles = TOTAL_LEY_MILES;
+        etiqueta = "Total Partida 19 (Consolidado)";
+        refPag = "PDF pp. 986, 988";
+      } else {
+        const capObj = DATA.lvl1.find((x) => x.capitulo === cap);
+        pagosActuales = capObj ? capObj.pagos : 0;
+        leyMiles = LEY_DATA[cap].leyMiles;
+        etiqueta = `Capítulo ${cap} · ${LEY_DATA[cap].nombre}`;
+        refPag = LEY_DATA[cap].pdfPages;
+      }
+
+      const leyPesos = leyMiles * 1000;
+      const montoObjetivo = leyPesos * (metaPct / 100);
+      const diferenciaPesos = montoObjetivo - pagosActuales;
+      const tasaActual = (pagosActuales / leyPesos) * 100;
+
+      document.getElementById("kpi-escenario").innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Pagos Efectivos (CSV)</div>
+          <div class="kpi-value">${fmtCLP(pagosActuales)}</div>
+          <div class="kpi-sub">Tasa actual: ${fmtPct(tasaActual)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Monto Objetivo (${fmtPct(metaPct)} Ley)</div>
+          <div class="kpi-value">${fmtCLP(montoObjetivo)}</div>
+          <div class="kpi-sub">Base legal: ${fmtCLP(leyPesos)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Diferencia (Objetivo − Pagos)</div>
+          <div class="kpi-value">${diferenciaPesos >= 0 ? "+" : ""}${fmtCLP(diferenciaPesos)}</div>
+          <div class="kpi-sub">${diferenciaPesos >= 0 ? "Pagos adicionales requeridos" : "Exceso sobre meta simulada"}</div>
+        </div>
+      `;
+
+      document.getElementById("detalle-escenario").innerHTML = `
+        <strong>Simulación activa — ${escapeXml(etiqueta)} (${escapeXml(refPag)}):</strong> Con una meta de <strong>${fmtPct(metaPct)}</strong> sobre el gasto inicial legal (${fmtCLP(leyPesos)}), el monto objetivo es <strong>${fmtCLP(montoObjetivo)}</strong>. Frente a los pagos actuales (${fmtCLP(pagosActuales)}), la diferencia simulada es <strong>${diferenciaPesos >= 0 ? "+" : ""}${fmtCLP(diferenciaPesos)}</strong> (${fmtPp(metaPct - tasaActual)} vs. tasa actual).
+      `;
+    }
+
+    document.getElementById("filtro-cap").addEventListener("input", (e) => { state.filtroCap = e.target.value; renderLevel1(); });
+    document.getElementById("orden-cap").addEventListener("change", (e) => { state.ordenCap = e.target.value; renderLevel1(); });
+    document.getElementById("btn-reset-lvl1").addEventListener("click", () => {
+      state.filtroCap = "";
+      state.ordenCap = "pagos_desc";
+      state.selectedCap = null;
+      document.getElementById("filtro-cap").value = "";
+      document.getElementById("orden-cap").value = "pagos_desc";
+      renderLevel1();
+    });
+
+    document.getElementById("filtro-area").addEventListener("input", (e) => { state.filtroArea = e.target.value; renderLevel2(); });
+    document.getElementById("orden-area").addEventListener("change", (e) => { state.ordenArea = e.target.value; renderLevel2(); });
+    document.getElementById("btn-reset-lvl2").addEventListener("click", () => {
+      state.filtroArea = "";
+      state.ordenArea = "pagos_desc";
+      state.selectedArea = null;
+      document.getElementById("filtro-area").value = "";
+      document.getElementById("orden-area").value = "pagos_desc";
+      renderLevel2();
+    });
+
+    document.getElementById("btn-calc-esc").addEventListener("click", () => {
+      state.escCap = document.getElementById("esc-cap").value;
+      const val = parseFloat(document.getElementById("esc-meta").value);
+      state.escMeta = Number.isFinite(val) ? val : 75.0;
+      renderEscenario();
+    });
+
+    document.getElementById("btn-reset-esc").addEventListener("click", () => {
+      state.escCap = "01";
+      state.escMeta = 75.0;
+      document.getElementById("esc-cap").value = "01";
+      document.getElementById("esc-meta").value = "75.00";
+      renderEscenario();
+    });
+
+    document.getElementById("btn-download-csv").addEventListener("click", () => {
+      const blob = new Blob([CLEAN_CSV], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "partida_19_final.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("pre-clean-csv").textContent = CLEAN_CSV;
+    document.getElementById("pre-raw-csv").textContent = JSON.stringify(RAW_P19_ROWS, null, 2);
+
+    renderKPIs();
+    renderLevel1();
+    renderLevel2();
+    renderPagosYLey();
+    renderEscenario();
+  </script>
+</body>
+</html>
